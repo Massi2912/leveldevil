@@ -426,6 +426,14 @@
   const overlap = (a, b, inset = 0) =>
     a.x + inset < b.x + b.w && a.x + a.w - inset > b.x && a.y + inset < b.y + b.h && a.y + a.h - inset > b.y;
 
+  // Randblöcke gehen auf breiten Bildschirmen bis zum Rand weiter, auch beim Draufstehen
+  function wide(s) {
+    if (s.x > 0 && s.x + s.w < W) return s;
+    const x0 = s.x <= 0 ? -view.lox - 8 : s.x;
+    const x1 = s.x + s.w >= W ? view.lw - view.lox + 8 : s.x + s.w;
+    return { ...s, x: x0, w: x1 - x0 };
+  }
+
   // ---------- Update ----------
   function update() {
     if (menuOpen) return;
@@ -453,8 +461,8 @@
 
     // Horizontal
     p.x += p.vx;
-    p.x = Math.max(0, Math.min(W - p.w, p.x));
-    for (const s of L.solids) {
+    p.x = Math.max(-view.lox, Math.min(view.lw - view.lox - p.w, p.x));
+    for (const s of L.solids.map(wide)) {
       if (s.solid && overlap(p, s)) p.x = p.vx > 0 ? s.x - p.w : s.x + s.w;
     }
 
@@ -463,9 +471,10 @@
     p.y += p.vy;
     const wasGround = !!p.ground, preVy = p.vy;
     p.ground = null;
-    for (const s of L.solids) {
+    for (const real of L.solids) {
+      const s = wide(real);
       if (s.solid && overlap(p, s)) {
-        if (p.vy > 0) { p.y = s.y - p.h; p.ground = s; }
+        if (p.vy > 0) { p.y = s.y - p.h; p.ground = real; }
         else p.y = s.y + s.h;
         p.vy = 0;
       }
@@ -616,8 +625,8 @@
   const view = { scale: 1, lw: W, lh: H, lox: 0, loy: 0 };
   function resize() {
     const dpr = window.devicePixelRatio || 1;
-    cv.width = Math.round(innerWidth * dpr);
-    cv.height = Math.round(innerHeight * dpr);
+    cv.width = Math.round((cv.clientWidth || innerWidth) * dpr);
+    cv.height = Math.round((cv.clientHeight || innerHeight) * dpr);
     // Auf Touchgeräten bleibt unten Platz für die Knöpfe, damit sie die Figur nicht verdecken
     const touchMode = matchMedia('(hover: none)').matches;
     const reserve = touchMode ? 100 * dpr : 0;
@@ -632,6 +641,13 @@
     off.height = view.lh;
   }
   addEventListener('resize', resize);
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(cv);
+
+  // Zoomen sperren (iOS beachtet die Angabe im Viewport nicht)
+  const block = e => e.preventDefault();
+  ['gesturestart', 'gesturechange', 'dblclick'].forEach(ev => document.addEventListener(ev, block, { passive: false }));
+  document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  addEventListener('wheel', e => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
 
   function blockRect(s) {
     const x0 = s.x <= 0 ? -view.lox - 8 : Math.round(s.x);
