@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Level Devil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=22">
+</head>
+<body>
+  <canvas id="game" aria-label="Spielfeld"></canvas>
+
+  <div class="hud">
+    <span id="level">Level 1</span>
+    <span id="deaths">Tode: 0</span>
+  </div>
+  <button id="menuBtn" type="button">Menü</button>
+  <p id="hint"></p>
+  <p id="toast" role="status"></p>
+
+  <div class="touch">
+    <div class="pad">
+      <button id="tLeft" type="button" aria-label="Links"><svg viewBox="0 0 10 10" style="transform:rotate(-90deg)"><path d="M4 0h2v1h1v1h1v1h1v1h1v2H7v4H3V6H0V4h1V3h1V2h1V1h1z"/></svg></button>
+      <button id="tRight" type="button" aria-label="Rechts"><svg viewBox="0 0 10 10" style="transform:rotate(90deg)"><path d="M4 0h2v1h1v1h1v1h1v1h1v2H7v4H3V6H0V4h1V3h1V2h1V1h1z"/></svg></button>
+    </div>
+    <button id="tJump" type="button" aria-label="Springen"><svg viewBox="0 0 10 10" style="transform:rotate(0deg)"><path d="M4 0h2v1h1v1h1v1h1v1h1v2H7v4H3V6H0V4h1V3h1V2h1V1h1z"/></svg></button>
+  </div>
+  <p id="rotate">Halte dein Handy quer.</p>
+
+  <div id="win" class="overlay" hidden>
+    <h2>Geschafft!</h2>
+    <p id="winText"></p>
+    <button id="again" type="button">Nochmal spielen</button>
+  </div>
+
+  <div id="menu" class="overlay">
+    <div class="menu-box">
+      <div class="menu-head">
+        <h2 class="logo"><span>Level</span><span>Devil</span></h2>
+        <button id="play" type="button">Start</button>
+        <div class="stats">
+          <span id="statLevel"></span>
+          <span id="statDeaths"></span>
+        </div>
+        <div class="bar"><i id="barFill"></i></div>
+      </div>
+      <div class="menu-levels">
+        <div id="levels"></div>
+        <div class="options">
+          <button id="sound" type="button">Sound: an</button>
+          <button id="reset" type="button">Neu anfangen</button>
+        </div>
+        <div class="keys">
+          <div><b>Laufen</b><span><kbd><svg viewBox="0 0 10 10" role="img" aria-label="Pfeil links" style="transform:rotate(-90deg)"><path d="M4 0h2v1h1v1h1v1h1v1h1v2H7v4H3V6H0V4h1V3h1V2h1V1h1z"/></svg></kbd><kbd><svg viewBox="0 0 10 10" role="img" aria-label="Pfeil rechts" style="transform:rotate(90deg)"><path d="M4 0h2v1h1v1h1v1h1v1h1v2H7v4H3V6H0V4h1V3h1V2h1V1h1z"/></svg></kbd></span><span><kbd>A</kbd><kbd>D</kbd></span></div>
+          <div><b>Springen</b><span><kbd><svg viewBox="0 0 10 10" role="img" aria-label="Pfeil oben" style="transform:rotate(0deg)"><path d="M4 0h2v1h1v1h1v1h1v1h1v2H7v4H3V6H0V4h1V3h1V2h1V1h1z"/></svg></kbd><kbd>W</kbd></span><span><kbd class="wide">Leertaste</kbd></span></div>
+          <div class="full"><span><kbd>Esc</kbd></span><b>Menü</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="confirm" class="overlay" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmText" hidden>
+    <div class="popup">
+      <h3 id="confirmTitle">Neu anfangen?</h3>
+      <p id="confirmText">Alle freigeschalteten Level und deine Tode werden gelöscht.</p>
+      <div class="options">
+        <button id="cancel" type="button">Abbrechen</button>
+        <button id="confirmYes" type="button">Ja, löschen</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js?v=22"></script>
+</body>
+</html>
