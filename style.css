@@ -235,3 +235,10 @@ kbd.wide { min-width: 100px; }
 @media (hover: none) { .keys { display: none; } }
 #confirmYes { background: var(--red); }
 .overlay { z-index: 2; }
+
+/* Kein Zoomen */
+html, body, button { touch-action: none; }
+/* Meldungen unter der Anzeige, nicht darüber */
+#toast { top: calc(52px + env(safe-area-inset-top, 0px)); padding: 0 12px; }
+.hud { top: calc(14px + env(safe-area-inset-top, 0px)); left: calc(16px + env(safe-area-inset-left, 0px)); }
+#menuBtn { top: calc(10px + env(safe-area-inset-top, 0px)); right: calc(12px + env(safe-area-inset-right, 0px)); }
